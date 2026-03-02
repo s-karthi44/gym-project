@@ -1,0 +1,10 @@
+/* App.css — minimal, just handles the layout shell */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}

@@ -1,0 +1,223 @@
+/* ═══════════════════════════════════════════
+   classcard.css — Premium Classes v2
+   ═══════════════════════════════════════════ */
+
+.class-card-page {
+  padding-top: 80px;
+}
+
+.classes-section {
+  padding: 60px 0 100px;
+}
+
+/* ─── Filters ─── */
+.class-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 9px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.04em;
+}
+
+.filter-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255, 107, 0, 0.3);
+}
+
+/* ─── Card Grid ─── */
+.class-card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.class-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.class-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-10px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5), var(--shadow-glow-sm);
+}
+
+/* ─── Image ─── */
+.class-card-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.class-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.class-card:hover .class-card-img img {
+  transform: scale(1.08);
+}
+
+.class-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.8) 0%, transparent 60%);
+}
+
+.class-card-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 107, 0, 0.85);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Body ─── */
+.class-card-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.class-card-body h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.class-card-body p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 18px;
+}
+
+.class-card-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.class-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 50px;
+}
+
+.class-card-meta i {
+  color: var(--primary);
+}
+
+.class-join-btn {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  color: var(--primary);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+}
+
+.class-join-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.class-join-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.class-join-btn:hover {
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.class-join-btn:hover::before {
+  opacity: 1;
+}
+
+/* ─── Empty state ─── */
+.classes-empty {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text-muted);
+}
+
+.classes-empty i {
+  font-size: 3rem;
+  opacity: 0.3;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.classes-empty p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .class-card-container {
+    grid-template-columns: 1fr;
+  }
+
+  .class-card-img {
+    height: 200px;
+  }
+}

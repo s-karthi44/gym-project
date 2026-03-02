@@ -1,0 +1,17 @@
+// const express = require("express");
+// const mongoose = require("mongoose");
+// const cors = require("cors");
+// require("dotenv").config();
+import express from 'express';
+
+
+const port = process.env.PORT || 3000;
+const app = express();
+
+app.get("/",(req,res)=>{
+  res.send('<h1>Welcome to the Express Server!</h1>');
+})
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
